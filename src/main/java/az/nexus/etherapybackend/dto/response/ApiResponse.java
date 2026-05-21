@@ -10,7 +10,6 @@ public record ApiResponse<T>(
         T data,
         LocalDateTime timestamp
 ) {
-
     public static <T> ApiResponse<T> success(T data, String message) {
         return ApiResponse.<T>builder()
                 .success(true)

@@ -52,3 +52,4 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         filterChain.doFilter(request, response);
     }
 }
+//spesifikeysn istifade ede bilerik

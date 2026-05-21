@@ -1,6 +1,5 @@
 package az.nexus.etherapybackend.controller;
 
-
 import az.nexus.etherapybackend.dto.request.PsychologistRequest;
 import az.nexus.etherapybackend.dto.response.PsychologistResponse;
 import az.nexus.etherapybackend.service.PsychologistService;

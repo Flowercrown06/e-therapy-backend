@@ -2,5 +2,12 @@ package az.nexus.etherapybackend.repository;
 
 import az.nexus.etherapybackend.entity.Result;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+import java.util.List;
 
-public interface ResultRepository extends JpaRepository<Result, Long> {}
+@Repository
+public interface ResultRepository extends JpaRepository<Result, Long> {
+
+
+    List<Result> findByUserIdOrderByIdDesc(Long userId); //istifadecinin kecmisntest neticelerini gormesi ucun
+}

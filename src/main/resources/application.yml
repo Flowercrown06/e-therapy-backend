@@ -1,3 +1,11 @@
+application:
+  security:
+    jwt:
+      # Ən azı 256-bitlik güclü unikal bir açar
+      secret-key: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+      # Millisaniyə ilə (məsələn: 86400000 = 24 saat)
+      expiration: 86400000
+
 server:
   port: 8081
 

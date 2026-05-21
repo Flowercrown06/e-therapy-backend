@@ -1,20 +1,31 @@
 package az.nexus.etherapybackend.entity;
+
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Getter @Setter
+@Table(name = "questions")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Question {
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String content;
 
-    @ManyToOne
-    @JoinColumn(name = "test_id")
-    private Test test;
+    @NotBlank(message = "Sual mətni boş ola bilməz")
+    @Column(nullable = false, columnDefinition = "TEXT")
+    private String text;
 
-    @OneToMany(mappedBy = "question", cascade = CascadeType.ALL)
-    private List<Answer> answers;
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+    @JoinColumn(name = "question_id")
+    @Builder.Default
+    private List<Answer> answers = new ArrayList<>();
 }

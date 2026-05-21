@@ -1,6 +1,5 @@
 package az.nexus.etherapybackend.config;
 
-
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -29,7 +28,14 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/api/v1/auth/**",
                                 "/swagger-ui/**",
-                                "/v3/api-docs/**"
+                                "/v3/api-docs/**",
+                                "/api/v1/psychologists",
+                                "/api/v1/psychologists/*",
+                                "/api/v1/blogs",
+                                "/api/v1/blogs/*",
+                                "/api/v1/vacancies",
+                                "/api/v1/vacancies/*",
+                                "/api/v1/contact"
                         ).permitAll()
                         .anyRequest().authenticated()
                 )
@@ -42,3 +48,5 @@ public class SecurityConfig {
         return http.build();
     }
 }
+
+//http://localhost:8081/swagger-ui/index.html#/

@@ -6,18 +6,24 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
 
 @Repository
 public interface ReservationRepository extends JpaRepository<Reservation, Long> {
 
-    // Psixoloqun həmin tarixdə olan bütün aktiv rezervasiyalarını gətirir
-    List<Reservation> findAllByPsychologistIdAndReservationDateAndStatusNot(
-            Long psychologistId,
-            LocalDate date,
-            ReservationStatus status
-    );
 
-    // İstifadəçinin öz rezervasiyalarını görməsi üçün
-    List<Reservation> findAllByUserId(Long userId);
+    List<Reservation> findByUserIdOrderByDateDescTimeDesc(Long userId); // İstifadəçinin öz rezervasiyalarını tarix sırası ilə gətirir
+
+    List<Reservation> findByPsychologistIdAndDateAndStatusNot(Long psychologistId, LocalDate date, ReservationStatus status);
+    /// Psixoloqun müəyyən tarixdəki aktiv (ləğv edilməmiş) rezervasiyalarını gətirir (Slot hesablamaq üçün)
+
+
+
+
+
+    boolean existsByPsychologistIdAndDateAndTimeAndStatusNot(
+            Long psychologistId, LocalDate date, LocalTime time, ReservationStatus status
+    );
+    //// Double booking yoxlaması: Eyni psixoloq, eyni tarix və saatda başqa aktiv seansa sahibdirmi?
 }

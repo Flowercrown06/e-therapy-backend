@@ -1,15 +1,14 @@
 package az.nexus.etherapybackend.dto.response;
 
-import lombok.Builder;
-
 import java.time.LocalDate;
 import java.time.LocalTime;
+import lombok.Builder;
 
 @Builder
 public record ReservationResponse(
         Long id,
-        String psychologistFullName,
-        String userFullName,
+        Long userId,
+        Long psychologistId,
         LocalDate date,
         LocalTime time,
         String status

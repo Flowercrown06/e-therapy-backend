@@ -10,6 +10,7 @@ public record PsychologistResponse(
         String specialization,
         Integer experience,
         String education,
+        String certificates,
         String bio,
         String languages,
         Double rating

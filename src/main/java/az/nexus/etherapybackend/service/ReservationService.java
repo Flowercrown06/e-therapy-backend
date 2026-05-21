@@ -10,4 +10,6 @@ public interface ReservationService {
     List<LocalTime> getAvailableSlots(Long psychologistId, LocalDate date);
     void createReservation(ReservationRequest request);
     List<ReservationResponse> getMyReservations();
+    List<ReservationResponse> getAllReservationsForAdmin();
+    void updateStatus(Long id, String status);
 }

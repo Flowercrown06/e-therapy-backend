@@ -3,34 +3,38 @@ package az.nexus.etherapybackend.entity;
 import az.nexus.etherapybackend.enums.RiskLevel;
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.CreationTimestamp;
+
 import java.time.LocalDateTime;
 
 @Entity
-@Getter @Setter
-@Builder
+@Table(name = "results")
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class Result {
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id")
-    private User user;
+    @Column(name = "user_id")
+    private Long userId;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "test_id")
-    private Test test;
+    @Column(name = "test_id")
+    private Long testId;
 
     private Integer totalScore;
 
-    @Enumerated(EnumType.STRING)
-    private RiskLevel riskLevel;
+    @Column(length = 20)
+    private RiskLevel riskLevel; // LOW, MEDIUM, HIGH
 
+    private String recommendation;
+
+    @CreationTimestamp
+    @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 
-    @PrePersist
-    protected void onCreate() {
-        this.createdAt = LocalDateTime.now();
-    }
 }

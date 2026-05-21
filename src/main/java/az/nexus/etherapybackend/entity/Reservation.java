@@ -2,9 +2,11 @@ package az.nexus.etherapybackend.entity;
 
 import az.nexus.etherapybackend.enums.ReservationStatus;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.FutureOrPresent;
+import jakarta.validation.constraints.NotNull;
 import lombok.*;
+
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.LocalTime;
 
 @Entity
@@ -15,32 +17,30 @@ import java.time.LocalTime;
 @AllArgsConstructor
 @Builder
 public class Reservation {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id", nullable = false)
-    private User user;
+    @NotNull(message = "İstifadəçi ID boş ola bilməz")
+    @Column(name = "user_id", nullable = false)
+    private Long userId;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "psychologist_id", nullable = false)
-    private Psychologist psychologist;
+    @NotNull(message = "Psixoloq ID boş ola bilməz")
+    @Column(name = "psychologist_id", nullable = false)
+    private Long psychologistId;
 
+    @NotNull(message = "Tarix seçilməlidir")
+    @FutureOrPresent(message = "Rezervasiya tarixi keçmiş ola bilməz")
     @Column(nullable = false)
-    private LocalDate reservationDate;
+    private LocalDate date;
 
+    @NotNull(message = "Saat seçilməlidir")
     @Column(nullable = false)
-    private LocalTime reservationTime;
+    private LocalTime time;
 
+    @NotNull(message = "Status qeyd olunmalıdır")
     @Enumerated(EnumType.STRING)
-    private ReservationStatus status;
-
-    private LocalDateTime createdAt;
-
-    @PrePersist
-    protected void onCreate() {
-        this.createdAt = LocalDateTime.now();
-        if (this.status == null) this.status = ReservationStatus.PENDING;
-    }
+    @Column(nullable = false, length = 20)
+    private ReservationStatus status = ReservationStatus.PENDING;
 }
